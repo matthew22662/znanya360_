@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101224" />
+  <title>Знание 360 — интеллектуальная школа</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Знание 360">
+    <span class="brandMark">360°</span>
+    <span class="brandText"><b>Знание</b><small>интеллектуальная школа</small></span>
+  </a>
+  <nav>
+    <a href="#catalog">Уроки</a>
+    <a href="#newSubjects">Новые направления</a>
+    <a href="#assistants">Помощники</a>
+    <a href="#exams">Экзамены</a>
+    <a href="#progress">Прогресс</a>
+  </nav>
+  <button id="themeBtn" class="iconBtn" type="button" aria-label="Сменить тему">◐</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="heroGlow heroGlowOne"></div>
+    <div class="heroGlow heroGlowTwo"></div>
+    <div class="heroText">
+      <p class="eyebrow light">Школьная система 1–11 классы</p>
+      <h1>От темы — к <em>настоящему пониманию</em></h1>
+      <p class="lead">Большие тематические уроки, точные правила, решённые примеры, задания с ответами и умные инструменты для повседневной учёбы.</p>
+      <div class="actions">
+        <a class="primary" href="#catalog">Открыть каталог</a>
+        <a class="secondary darkButton" href="#assistants">Попробовать помощников</a>
+      </div>
+      <div class="heroFacts">
+        <span>✓ Каждый урок по своей теме</span>
+        <span>✓ Ответы и решения</span>
+        <span>✓ Прогресс сохраняется</span>
+      </div>
+    </div>
+    <div class="heroVisual" aria-hidden="true">
+      <div class="orbit orbitOne"></div>
+      <div class="orbit orbitTwo"></div>
+      <div class="coreOrb"><span>360°</span><small>знаний</small></div>
+      <div class="floatCard cardA"><b>ƒ(x)</b><span>Понимай формулы</span></div>
+      <div class="floatCard cardB"><b>Аа</b><span>Пиши грамотно</span></div>
+      <div class="floatCard cardC"><b>⚡</b><span>Решай задачи</span></div>
+    </div>
+  </section>
+
+  <section class="stats shell">
+    <div><b id="lessonCount">0</b><span>тематических уроков</span></div>
+    <div><b id="taskCount">0</b><span>заданий с ответами</span></div>
+    <div><b id="subjectCount">0</b><span>учебных направлений</span></div>
+    <div><b>1–11</b><span>все школьные классы</span></div>
+  </section>
+
+  <section id="newSubjects" class="section shell compactSection">
+    <div class="sectionHeading splitHeading">
+      <div>
+        <p class="eyebrow">За пределами обычного расписания</p>
+        <h2>Пять новых направлений</h2>
+      </div>
+      <p class="sectionLead">Практические предметы, которые помогают применять знания в жизни, видеть логику, проверять информацию и создавать собственные проекты.</p>
+    </div>
+    <div class="labGrid">
+      <article class="labCard labMint"><span>01</span><div class="labIcon">🧮</div><h3>Живой счёт</h3><p>Деньги, время, покупки, рецепты, скидки и реальные бытовые вычисления.</p></article>
+      <article class="labCard labGold"><span>02</span><div class="labIcon">₽</div><h3>Финансовая грамотность</h3><p>Бюджет, банки, кредиты, инфляция, налоги и разумное управление деньгами.</p></article>
+      <article class="labCard labViolet"><span>03</span><div class="labIcon">◇</div><h3>Логика и критическое мышление</h3><p>Аргументы, условия, логические ошибки, источники и проверка выводов.</p></article>
+      <article class="labCard labCoral"><span>04</span><div class="labIcon">⚗</div><h3>Проектная лаборатория</h3><p>Гипотеза, исследование, эксперимент, данные, защита проекта и командная работа.</p></article>
+      <article class="labCard labBlue"><span>05</span><div class="labIcon">◉</div><h3>Медиаграмотность</h3><p>Фактчекинг, цифровой след, алгоритмы ленты, авторское право и дипфейки.</p></article>
+    </div>
+  </section>
+
+  <section id="catalog" class="section shell">
+    <div class="sectionHeading splitHeading">
+      <div><p class="eyebrow">Каталог знаний</p><h2>Найди нужный урок</h2></div>
+      <p class="sectionLead">Выберите класс и предмет или найдите тему по ключевым словам. В каждой карточке — отдельный тематический материал.</p>
+    </div>
+    <div class="filtersPanel">
+      <label class="searchField"><span>⌕</span><input id="searchInput" placeholder="Например: закон Ома, причастие, проценты" /></label>
+      <select id="gradeSelect" aria-label="Класс"></select>
+      <select id="subjectSelect" aria-label="Предмет"></select>
+      <button id="favOnly" class="softButton" type="button">☆ Избранное</button>
+    </div>
+    <div class="catalogLine"><div id="catalogMeta" class="catalogMeta"></div><div class="catalogHint">Нажмите карточку, чтобы открыть полный урок</div></div>
+    <div id="lessonGrid" class="lessonGrid"></div>
+    <button id="moreBtn" class="more" type="button">Показать ещё уроки</button>
+  </section>
+
+  <section id="lessonView" class="section shell lessonView hidden">
+    <button id="backBtn" class="back" type="button">← Вернуться к каталогу</button>
+    <article id="lessonArticle"></article>
+  </section>
+
+  <section id="assistants" class="section assistantSection">
+    <div class="shell">
+      <div class="sectionHeading assistantHeading">
+        <div><p class="eyebrow light">Учебная лаборатория</p><h2>Помощники, которые действительно работают</h2></div>
+        <p>Диктуйте материал голосом, загружайте фотографию задания или задавайте вопрос по базе уроков.</p>
+      </div>
+
+      <div class="assistantGrid">
+        <article class="tool toolVoice">
+          <div class="toolTop"><div class="toolIcon">🎙</div><span class="toolBadge">Голосовой ввод</span></div>
+          <h3>Диктофон → умный конспект</h3>
+          <p>Нажмите запись, продиктуйте материал, затем получите структурированный конспект с ключевыми понятиями.</p>
+          <div class="voiceControls">
+            <button id="recordBtn" class="accentButton" type="button">● Начать запись</button>
+            <button id="clearSpeechBtn" class="ghostButton" type="button">Очистить</button>
+            <span id="speechStatus" class="statusPill">Микрофон готов</span>
+          </div>
+          <textarea id="speechText" placeholder="Здесь появится распознанная речь. Текст также можно вставить вручную."></textarea>
+          <button id="summarizeBtn" class="wideButton" type="button">Собрать конспект</button>
+          <div id="summaryOut" class="toolOut" aria-live="polite"></div>
+        </article>
+
+        <article class="tool toolHomework">
+          <div class="toolTop"><div class="toolIcon">📸</div><span class="toolBadge">Решение заданий</span></div>
+          <h3>Фото или текст ДЗ → решение</h3>
+          <p>Загрузите фотографию или вставьте условие. Помощник покажет ход решения и отдельный итоговый ответ — без рекомендаций уроков.</p>
+          <label class="uploadBox" for="photoInput">
+            <input type="file" id="photoInput" accept="image/*" />
+            <span class="uploadIcon">＋</span><b>Добавить фотографию</b><small>JPG, PNG или фото с телефона</small>
+          </label>
+          <div id="photoPreview" class="photoPreview hidden"></div>
+          <textarea id="homeworkText" placeholder="Например: Решите уравнение 3x + 7 = 25"></textarea>
+          <div class="homeworkActions">
+            <button id="photoAnalyze" class="wideButton" type="button">Решить домашнее задание</button>
+            <button id="clearHomeworkBtn" class="ghostButton" type="button">Очистить</button>
+          </div>
+          <div id="ocrStatus" class="miniStatus"></div>
+          <div id="photoOut" class="toolOut" aria-live="polite"></div>
+        </article>
+
+        <article class="tool toolTutor">
+          <div class="toolTop"><div class="toolIcon">✦</div><span class="toolBadge">По базе сайта</span></div>
+          <h3>Персональный учебный помощник</h3>
+          <p>Спросите определение, формулу, правило, пример или попросите объяснить тему простыми словами.</p>
+          <div class="promptChips">
+            <button type="button" data-prompt="Объясни закон Ома простыми словами">Закон Ома</button>
+            <button type="button" data-prompt="Как найти дискриминант и корни квадратного уравнения?">Квадратные уравнения</button>
+            <button type="button" data-prompt="Что такое причастный оборот?">Причастный оборот</button>
+          </div>
+          <textarea id="aiQuestion" placeholder="Напишите вопрос по школьной теме"></textarea>
+          <button id="askBtn" class="wideButton" type="button">Получить объяснение</button>
+          <div id="aiOut" class="toolOut" aria-live="polite"></div>
+        </article>
+      </div>
+      <p class="assistantNote">Микрофон работает в Chrome/Edge при открытии сайта по HTTPS и после разрешения доступа. Распознавание текста с фото впервые может потребовать интернет-соединение.</p>
+    </div>
+  </section>
+
+  <section id="exams" class="section shell">
+    <div class="sectionHeading splitHeading">
+      <div><p class="eyebrow">Экзаменационный центр</p><h2>ВПР, ОГЭ и ЕГЭ</h2></div>
+      <p class="sectionLead">Тематические маршруты подготовки помогают закрывать пробелы последовательно, а не решать варианты вслепую.</p>
+    </div>
+    <div class="examTabs"><button data-exam="ВПР" class="active" type="button">ВПР</button><button data-exam="ОГЭ" type="button">ОГЭ</button><button data-exam="ЕГЭ" type="button">ЕГЭ</button></div>
+    <div id="examGrid" class="examGrid"></div>
+  </section>
+
+  <section id="progress" class="section progressSection">
+    <div class="shell">
+      <div class="sectionHeading splitHeading"><div><p class="eyebrow light">Личный маршрут</p><h2>Ваш учебный прогресс</h2></div><p>Избранные темы, пройденные уроки и открытые ответы сохраняются в браузере.</p></div>
+      <div class="progressCards"><div><span>Пройдено уроков</span><b id="doneCount">0</b></div><div><span>В избранном</span><b id="favCount">0</b></div><div><span>Открыто ответов</span><b id="answerCount">0</b></div></div>
+      <button id="resetProgress" class="danger" type="button">Сбросить прогресс</button>
+    </div>
+  </section>
+
+  <section id="about" class="section shell">
+    <div class="sectionHeading splitHeading"><div><p class="eyebrow">Методическая модель</p><h2>Что входит в каждый урок</h2></div><p class="sectionLead">Материал строится вокруг конкретной темы: от понимания смысла до самостоятельного применения.</p></div>
+    <div class="methodGrid">
+      <div><b>01</b><h3>Глубокое объяснение</h3><p>Последовательный текст без пустых общих фраз.</p></div>
+      <div><b>02</b><h3>Точные понятия</h3><p>Определения, признаки, связи и терминология.</p></div>
+      <div><b>03</b><h3>Правила и формулы</h3><p>Алгоритмы, свойства и границы применимости.</p></div>
+      <div><b>04</b><h3>Решённые примеры</h3><p>Условие, ход рассуждения и итоговый ответ.</p></div>
+      <div><b>05</b><h3>15 заданий</h3><p>Тренировка по теме с открывающимися ответами.</p></div>
+      <div><b>06</b><h3>Экзаменационная связь</h3><p>Как тема встречается в ВПР, ОГЭ или ЕГЭ.</p></div>
+    </div>
+    <div class="sources"><h3>Методические ориентиры</h3><p>Структура тем сверяется с федеральными рабочими программами, материалами ФИОКО и ФИПИ. Тексты сайта создаются заново и не копируют учебники.</p><div><a href="https://edsoo.ru" target="_blank" rel="noreferrer">ЕДСОО ↗</a><a href="https://fioco.ru" target="_blank" rel="noreferrer">ФИОКО ↗</a><a href="https://fipi.ru" target="_blank" rel="noreferrer">ФИПИ ↗</a></div></div>
+  </section>
+</main>
+
+<footer><div class="brand footerBrand"><span class="brandMark">360°</span><span class="brandText"><b>Знание</b><small>интеллектуальная школа</small></span></div><span>Матвей Бестаев · Полная учебная система</span></footer>
+
+<script src="lessons-data.js"></script>
+<script src="extras-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
